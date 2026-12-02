@@ -1,6 +1,45 @@
 ﻿<!doctype html>
 <html lang="en">
 <head>
+<script>
+(function(){
+  const id='G-N1MH0VE95Y', key='mothhold_analytics_choice_v1', path='/moth-on-hold/';
+  const testing=new URLSearchParams(location.search).get('analytics_test')==='1';
+  let active=false, choice=null;
+  try{choice=localStorage.getItem(key)}catch(e){}
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  function start(){
+    if(active)return;
+    active=true;window['ga-disable-'+id]=false;
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('config',id,{cookie_path:path,allow_google_signals:false,allow_ad_personalization_signals:false,debug_mode:testing});
+    const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(script);
+  }
+  function select(v){
+    choice=v;try{localStorage.setItem(key,v)}catch(e){}
+    if(v==='yes'){start()}else{
+      window['ga-disable-'+id]=true;
+      if(active)gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      active=false;
+      for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(/^_ga(?:_|$)/.test(name))document.cookie=name+'=; Max-Age=0; path='+path+'; SameSite=Lax; Secure';}
+    }
+    document.getElementById('analytics-choice').hidden=true;
+  }
+  if(choice==='yes')start();else window['ga-disable-'+id]=true;
+  document.addEventListener('DOMContentLoaded',function(){
+    const panel=document.getElementById('analytics-choice');
+    panel.hidden=choice!==null;
+    document.getElementById('analytics-accept').addEventListener('click',()=>select('yes'));
+    document.getElementById('analytics-decline').addEventListener('click',()=>select('no'));
+    document.getElementById('analytics-settings').addEventListener('click',()=>{panel.hidden=false;panel.scrollIntoView({block:'nearest'});});
+    document.querySelectorAll('a[href^="https://pump.fun/coin/"]').forEach(a=>a.addEventListener('click',()=>{
+      if(active)gtag('event','pump_fun_click',{link_url:a.href,link_domain:'pump.fun',transport_type:'beacon',debug_mode:testing});
+    }));
+  });
+})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moth on Hold ($MOTHHOLD) | Official Project Website</title>
 <meta name="description" content="Moth on Hold (MOTHHOLD) is an original animated moth comedy and speculative meme token on Solana. Discover the character, official community and verified mint address.">
@@ -8,9 +47,9 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Moth on Hold — Official Project"><meta property="og:description" content="Your call is very important to the lamp. Original animated moth comedy."><meta property="og:url" content="https://vn6yzmnkwf-debug.github.io/moth-on-hold/"><meta property="og:image" content="https://vn6yzmnkwf-debug.github.io/moth-on-hold/banner.jpg">
 <link rel="icon" href="avatar.jpg" type="image/jpeg">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#170f20;color:#f8edf8;font:17px/1.6 system-ui,sans-serif}main,footer,nav{max-width:960px;margin:auto;padding:24px}nav{display:flex;align-items:center;justify-content:space-between;gap:15px}nav img{width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-right:9px}nav a{color:#f8edf8;text-decoration:none;font-weight:700}.hero{border:1px solid #513950;border-radius:24px;overflow:hidden;background:#26182e}.banner{display:block;width:100%;height:auto}.intro{padding:clamp(24px,5vw,48px)}.eyebrow{color:#eeb868;text-transform:uppercase;font-size:.8rem;letter-spacing:.16em;font-weight:750}h1{font-size:clamp(2.5rem,7vw,4.8rem);letter-spacing:-.055em;line-height:1.05;margin:12px 0}h2{font-size:1.5rem;line-height:1.25}p{color:#d9c8db}.button{display:inline-block;background:#f3c478;color:#25182c;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:750;margin:8px 8px 8px 0}.secondary{background:#37263e;color:#fff;border:1px solid #6e506d}.panel{background:#26182e;border:1px solid #513950;border-radius:18px;padding:24px;margin:20px 0}.mint{font:15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#170f20;padding:16px;border-radius:10px;color:#f3c478}.links{display:flex;flex-wrap:wrap;gap:10px}.links a{color:#f3c478;text-decoration:none;border:1px solid #735671;padding:8px 14px;border-radius:10px}a:focus-visible{outline:3px solid #f3c478;outline-offset:4px}footer{font-size:.85rem;color:#bca8bf}
-</style></head><body><nav><a href="./"><img src="avatar.jpg" alt="">Moth on Hold</a><span>Solana · $MOTHHOLD</span></nav>
+*{box-sizing:border-box}body{margin:0;background:#170f20;color:#f8edf8;font:17px/1.6 system-ui,sans-serif}main,footer,nav{max-width:960px;margin:auto;padding:24px}nav{display:flex;align-items:center;justify-content:space-between;gap:15px}nav img{width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-right:9px}nav a{color:#f8edf8;text-decoration:none;font-weight:700}.hero{border:1px solid #513950;border-radius:24px;overflow:hidden;background:#26182e}.banner{display:block;width:100%;height:auto}.intro{padding:clamp(24px,5vw,48px)}.eyebrow{color:#eeb868;text-transform:uppercase;font-size:.8rem;letter-spacing:.16em;font-weight:750}h1{font-size:clamp(2.5rem,7vw,4.8rem);letter-spacing:-.055em;line-height:1.05;margin:12px 0}h2{font-size:1.5rem;line-height:1.25}p{color:#d9c8db}.button{cursor:pointer;font:inherit;display:inline-block;background:#f3c478;color:#25182c;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:750;margin:8px 8px 8px 0}.secondary{background:#37263e;color:#fff;border:1px solid #6e506d}.panel{background:#26182e;border:1px solid #513950;border-radius:18px;padding:24px;margin:20px 0}.mint{font:15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#170f20;padding:16px;border-radius:10px;color:#f3c478}.links{display:flex;flex-wrap:wrap;gap:10px}.links a{color:#f3c478;text-decoration:none;border:1px solid #735671;padding:8px 14px;border-radius:10px}a:focus-visible{outline:3px solid #f3c478;outline-offset:4px}footer{font-size:.85rem;color:#bca8bf}
+[hidden]{display:none!important}button.button{border:0}button.secondary{border:1px solid #6e506d}</style></head><body><nav><a href="./"><img src="avatar.jpg" alt="">Moth on Hold</a><span>Solana · $MOTHHOLD</span></nav>
 <main><section class="hero"><img class="banner" src="banner.jpg" alt="The Moth on Hold character at a desk beside a glowing lamp"><div class="intro"><div class="eyebrow">Original animated comedy</div><h1>Moth on Hold</h1><p>Your call is very important to the lamp. Meet a sleepy little moth with a very big obsession: anything that glows.</p><a class="button" href="https://pump.fun/coin/9ffULhoFejRNFvgXZ86KQL4f4mv3gGoHa4jJpPdpump" rel="noopener">Official token page on Pump.fun</a><a class="button secondary" href="#community">Explore the community</a></div></section>
 <section class="panel"><h2>Meet $MOTHHOLD</h2><p>Moth on Hold is an independent meme character and animation project. MOTHHOLD is its speculative meme token on Solana. Our short cartoons follow the moth through absurd adventures, from alien encounters to impossible lamp missions.</p><p><strong>Network:</strong> Solana<br><strong>Ticker:</strong> MOTHHOLD<br><strong>Official mint address:</strong></p><div class="mint">9ffULhoFejRNFvgXZ86KQL4f4mv3gGoHa4jJpPdpump</div><p>Check the exact mint address before interacting with any token page. No guaranteed returns. The token may lose all value; liquidity and trading fees may vary. The creator receives eligible trading fees.</p></section>
-<section id="community" class="panel"><h2>Find our animations</h2><p>Follow the official project channels for original short-form cartoons and community discussion.</p><div class="links"><a href="https://x.com/LastRoachHQ">X</a><a href="https://www.tiktok.com/@lastroachhq">TikTok</a><a href="https://www.instagram.com/lastroachbasehq/">Instagram</a><a href="https://t.me/+VWxC3396RwkxNTQx">Telegram</a><a href="https://space.bilibili.com/3744995192344255">Bilibili</a></div></section></main>
-<footer>Moth on Hold · Independent meme and animation project. Entertainment content; no promise of financial returns. AI-generated animations may appear on our channels.</footer></body></html>
+<section id="community" class="panel"><h2>Find our animations</h2><p>Follow the official project channels for original short-form cartoons and community discussion.</p><div class="links"><a href="https://x.com/LastRoachHQ">X</a><a href="https://www.tiktok.com/@lastroachhq">TikTok</a><a href="https://www.instagram.com/lastroachbasehq/">Instagram</a><a href="https://t.me/+VWxC3396RwkxNTQx">Telegram</a><a href="https://space.bilibili.com/3744995192344255">Bilibili</a></div></section><section id="analytics-choice" class="panel" hidden aria-label="Analytics preferences"><h2>Analytics preferences</h2><p>With your permission, Google Analytics measures visits and link clicks using cookies. We use these statistics to improve this website, not for advertising personalization. You may decline or change your choice at any time. <a href="https://policies.google.com/privacy" style="color:#f3c478">Google privacy policy</a>.</p><button class="button" id="analytics-accept" type="button">Allow analytics</button><button class="button secondary" id="analytics-decline" type="button">Decline</button></section></main>
+<footer>Moth on Hold · Independent meme and animation project. Entertainment content; no promise of financial returns. AI-generated animations may appear on our channels. <button id="analytics-settings" type="button" class="button secondary">Analytics preferences</button></footer></body></html>
